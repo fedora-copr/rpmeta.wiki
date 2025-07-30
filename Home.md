@@ -8,4 +8,4 @@ Welcome to the RPMeta wiki!
 
 - [General usage](https://github.com/fedora-copr/rpmeta/blob/main/README.md)
 - [Contributing](https://github.com/fedora-copr/rpmeta/blob/main/CONTRIBUTING.md)
-- [RPMeta Service Documentation](./service-docs)
+- [RPMeta Service Documentation](./RPMeta-Service-Documentation)
