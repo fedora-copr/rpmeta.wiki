@@ -44,9 +44,11 @@ datefmt = "%Y-%m-%d %H:%M:%S"
 file = "/var/log/rpmeta.log"
 ```
 
+The service also needs to specify the model data (path, name, categories) and the configuration file. This is configured via an environment file located at `/etc/sysconfig/rpmeta`.
+
 ### Model Files
 
-The service expects model files to be installed in `/usr/share/rpmeta/models/`:
+The service expects model files to be installed in `/usr/share/rpmeta/models/` or in the environment file:
 
 - The model files themselves (trained using the `rpmeta-trainer` package)
 - A `categories.json` file containing category data types
@@ -61,6 +63,18 @@ sudo mkdir -p /usr/share/rpmeta/models
 sudo cp /path/to/your/models /usr/share/rpmeta/models/
 sudo cp /path/to/your/categories.json /usr/share/rpmeta/models/
 ```
+
+### Environment file
+
+This file allows you to customise the service parameters without directly modifying the service file.. The environment file contains these defaults:
+
+| Parameter | Description | Default Value |
+|-----------|-------------|---------------|
+| MODEL_DIR | Path to the model directory | `/usr/share/rpmeta/models` |
+| MODEL_NAME | Name of the model to use | `lightgbm` |
+| CATEGORIES | Path to categories file | `/usr/share/rpmeta/models/categories.json` |
+| CONFIG | Path to configuration file | `/etc/rpmeta/config.toml` |
+| EXTRA_OPTS | Additional options to pass to the service | (empty) |
 
 ## Managing the Service
 
